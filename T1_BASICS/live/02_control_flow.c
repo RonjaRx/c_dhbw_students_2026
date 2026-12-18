@@ -12,6 +12,12 @@ int main(void)
 {
     // Schritt 1: if / else if / else: Punkte in eine Note umrechnen (points = 73)
     // TODO
+    int points = 73;
+    enum grade {A = 100, B = 90, C = 80 , D = 70 , F = 60};
+
+    if(points >= A){
+
+    }
 
     // Schritt 2: switch: Wochentag ausgeben (einmal das break weglassen und ausprobieren), day = 2
     // TODO
