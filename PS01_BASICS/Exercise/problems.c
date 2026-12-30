@@ -124,27 +124,84 @@ int gcd(int a, int b)
     // TODO
     (void)a;
     (void)b;
-    return -1;
+    int c = 0;
+    int r = 1;
+    if(a == 0 || b == 0){
+        return a+b;
+    }
+    if(b>a){
+        c = a;
+        a = b;
+        b = c;
+    }
+    
+    while (true){
+        r = a%b;
+       if (r == 0){
+        break;
+       } 
+        c = r;
+        a = b;
+        b = r;
+    }
+
+    return b;
 }
 
 bool isPrime(int n)
 {
     // TODO
     (void)n;
-    return false;
+    bool teiler = false;
+    if(n<2){
+        return false;
+    }
+    for (int i = 2; i < n; i++){
+        
+        if ( n%i == 0){
+            return false;
+        }
+    }
+    return true;
 }
 
+int ergebnis = 0;
 int fibonacci(int n)
 {
     // TODO
+    if(n == 0 || n == 1){
+        return n;
+    }
+    int n1 = 1;
+    int n2 = 0;
+    int c = 1;
+    for (int i = 1; i<n;i++){
+         c = n1 + n2;
+        n2 = n1;
+        n1 = c;
+        
+    }
+    return c;
+    /* REKURSIV (dauert zu lange)
     (void)n;
-    return -1;
+    if(n == 0 || n == 1){
+        return n;
+    }
+    return   fibonacci(n-1) + fibonacci(n-2);
+    */
 }
 
 bool isPowerOfTwo(int n)
 {
     // TODO
     (void)n;
+    int vgl = 0;
+    for (int i = 0; vgl <= n; i ++){
+        vgl = power(2, i);
+    if(n == vgl){
+        return true;
+        }
+    }
     return false;
 }
 
@@ -154,13 +211,30 @@ int collatzSteps(int n)
 {
     // TODO
     (void)n;
-    return -1;
+    int count = 0;
+    while(true){
+    if(n == 1){return count;}
+    if(n%2 == 0){
+        n = n/2;
+        count++;
+    }else{
+        n = 3*n +1;
+        count++;
+    }
+}
 }
 
 int integerSqrt(int n)
 {
     // TODO
     (void)n;
+    for(double i = 0; i<=n; i++){
+        if(i*i > n){
+            return i-1;
+        }else if(i*i == n){
+            return i;
+        }
+    }
     return -1;
 }
 
@@ -168,5 +242,22 @@ bool isHappyNumber(int n)
 {
     // TODO
     (void)n;
-    return false;
+    int digit = 0;
+    int newn = 0;
+    
+    while(n!=1){
+        newn = 0;
+        for(int i = countDigits(n); i>0; i--){
+            digit = n%10;
+            n = n/10;
+            newn += power(digit, 2);
+            
+            }
+    
+    if(newn == 89){
+        return false;
+    }
+    n = newn;
+}return true;
+    
 }
